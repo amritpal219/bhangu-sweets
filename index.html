@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhangu Sweet - Modern Punjabi Mithai Shop</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom colors/fonts (Sweet Shop Theme) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Punjabi Mithai Theme: Saffron, Brown, Cream
+                        'primary-saffron': '#E86B4D', // Main Accent: Soft Saffron/Peach
+                        'secondary-brown': '#4D331A', // Text/Details: Deep Chocolate Brown
+                        'accent-cream': '#F5CBA7',    // Background Accent: Light Cream/Beige
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'], // Stylish Headings
+                        'body': ['Poppins', 'sans-serif'],        // Clean Body Text
+                    },
+                },
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles and smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333333;
+            background-color: #fcfaf8; /* Very light, warm background */
+        }
+        
+        /* Nav Link Active/Hover Style */
+        .nav-link:hover, .nav-link.active {
+            color: #E86B4D;
+            position: relative;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 2px;
+            background-color: #E86B4D;
+            transition: width 0.3s ease;
+        }
+
+        /* Card Hover Effect for Products */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(77, 51, 26, 0.15);
+        }
+
+        /* Keyframe for fade-in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Utility class for elements waiting for JS to apply animation */
+        .animate-on-scroll {
+            opacity: 0;
+        }
+
+        /* Gallery Item Styling for Zoom Effect */
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Background for the about section */
+        #about {
+             background-image: linear-gradient(to bottom, #fcfaf8 50%, #F5CBA7 50%);
+        }
+        
+        /* Placeholder styling for missing images (keeping for fallback) */
+        .placeholder {
+            background-color: #fce7d9; /* Light saffron background for placeholders */
+            border: 2px dashed #E86B4D; /* Dashed border */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #4D331A;
+            font-weight: 600;
+        }
+        .placeholder-text {
+            padding: 1rem;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="font-body">
+
+    <!-- Header & Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white bg-opacity-95 shadow-xl backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <!-- Logo/Name -->
+            <a href="#home" class="text-3xl font-display font-extrabold text-secondary-brown tracking-wider">
+                Bhangu Sweet
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 text-secondary-brown font-semibold">
+                <a href="#home" class="nav-link active" data-target="home">Home</a>
+                <a href="#about" class="nav-link" data-target="about">About</a>
+                <a href="#products" class="nav-link" data-target="products">Products</a>
+                <a href="#gallery" class="nav-link" data-target="gallery">Gallery</a>
+                <a href="#contact" class="nav-link" data-target="contact">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-secondary-brown focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl">
+            <a href="#home" class="block py-3 px-4 text-secondary-brown hover:bg-accent-cream" data-target="home">Home</a>
+            <a href="#about" class="block py-3 px-4 text-secondary-brown hover:bg-accent-cream" data-target="about">About</a>
+            <a href="#products" class="block py-3 px-4 text-secondary-brown hover:bg-accent-cream" data-target="products">Products</a>
+            <a href="#gallery" class="block py-3 px-4 text-secondary-brown hover:bg-accent-cream" data-target="gallery">Gallery</a>
+            <a href="#contact" class="block py-3 px-4 text-secondary-brown hover:bg-accent-cream" data-target="contact">Contact</a>
+        </div>
+    </header>
+
+    <!-- 1. HOME SECTION (Hero Banner) -->
+    <section id="home" class="relative h-[80vh] flex items-center justify-center text-center overflow-hidden">
+        
+        <!-- Hero Background Image: Using Shop1.jpeg as the main header image -->
+        <img src="Shop1.jpeg" alt="Bhangu Sweet Shop Front View" class="absolute inset-0 w-full h-full object-cover">
+        
+        <!-- Dark Overlay for Readability -->
+        <div class="absolute inset-0 bg-secondary-brown bg-opacity-40 backdrop-brightness-75"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 p-6 max-w-4xl">
+            <h1 class="animate-on-scroll text-5xl sm:text-7xl font-display font-bold text-white mb-4 leading-tight drop-shadow-lg" style="animation-delay: 0.2s;">
+                Swad Punjabi, Swaad Taza Mithai Da
+            </h1>
+            <p class="animate-on-scroll text-xl sm:text-2xl font-body text-white mb-8 drop-shadow-md" style="animation-delay: 0.4s;">
+                Authentic Mithaiyan, Fresh Bakery Te Saade Special Punjabi Pakwan.
+            </p>
+            <a href="#products" class="animate-on-scroll inline-block bg-primary-saffron hover:bg-secondary-brown text-white font-semibold py-3 px-8 rounded-full shadow-xl transition duration-300 transform hover:scale-105" style="animation-delay: 0.6s;">
+                Saade Products Dekho
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="animate-on-scroll text-4xl font-display font-bold text-secondary-brown text-center mb-4">Saade Baare</h2>
+            <div class="h-1 w-20 bg-primary-saffron mx-auto mb-10 rounded"></div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="animate-on-scroll space-y-6 md:order-1">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Bhangu Sweet Jagao, Punjab vich swaad te shudhata da nishaan hai. Asi pichle kayi saalan ton taze te uche darje di mithaiyan bana rahe haan. Saadi har mithai te pakwaan vich Punjab da asli swaad te pyaar shamil hunda hai.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Saadi khaasiyat hai ki asi traditional recipes nu modern tareeke naal pesh karde haan. Swaad te quality saadi pehli priority hai, isliye tussi hamesha taze te best mithai khaoge. Saade kol sweets, snacks te special Punjabi meals vi available ne.
+                    </p>
+                    <a href="#contact" class="inline-block text-primary-saffron hover:text-secondary-brown font-semibold border-b-2 border-primary-saffron hover:border-secondary-brown transition duration-300">
+                        Sanu Milao &rarr;
+                    </a>
+                </div>
+
+                <!-- Image Content: Using Shop2.jpeg for About section -->
+                <div class="animate-on-scroll rounded-xl overflow-hidden shadow-2xl md:order-2 transform hover:scale-[1.01] transition duration-500">
+                    <img src="Shop2.jpeg" alt="Saadi Shop Andarun" class="w-full h-80 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PRODUCTS SECTION (Sweets) -->
+    <section id="products" class="py-20 bg-accent-cream/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="animate-on-scroll text-4xl font-display font-bold text-secondary-brown text-center mb-4">Saade Products (Mithaiyan)</h2>
+            <p class="animate-on-scroll text-xl mb-6 text-gray-700 text-center">Taze, shudh te swaadisht sweets da collection.</p>
+            <div class="h-1 w-20 bg-primary-saffron mx-auto mb-10 rounded"></div>
+
+            <!-- Product Grid Container - Content will be injected by JavaScript -->
+            <div id="products-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Products will be dynamically added here -->
+            </div>
+             <!-- Fallback message -->
+            <div id="products-fallback" class="text-center mt-10 p-6 bg-white rounded-lg shadow-inner hidden">
+                <p class="text-lg text-gray-500">Products (Mithaiyan) diyan tasveeran jaldi hi upload kitiyan jaan giyan!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GALLERY SECTION (Shop Photos) -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="animate-on-scroll text-4xl font-display font-bold text-secondary-brown text-center mb-4">Gallery (Saadi Shop)</h2>
+            <p class="animate-on-scroll text-xl mb-6 text-gray-700 text-center">Shop de taze photos.</p>
+            <div class="h-1 w-20 bg-primary-saffron mx-auto mb-10 rounded"></div>
+
+            <!-- Gallery Grid Container - Content will be injected by JavaScript -->
+            <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Gallery items will be dynamically added here -->
+            </div>
+            <!-- Fallback message -->
+            <div id="gallery-fallback" class="text-center mt-10 p-6 bg-accent-cream rounded-lg shadow-inner hidden">
+                <p class="text-lg text-gray-500">Gallery (Shop) diyan tasveeran jaldi hi upload kitiyan jaan giyan!</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. CONTACT SECTION (Form & Info) -->
+    <section id="contact" class="py-20 bg-accent-cream/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="animate-on-scroll text-4xl font-display font-bold text-secondary-brown text-center mb-4">Sanu Contact Karo</h2>
+            <div class="h-1 w-20 bg-primary-saffron mx-auto mb-10 rounded"></div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="animate-on-scroll p-8 bg-white rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-display font-semibold text-secondary-brown mb-6">Apne Sawaal Puchho</h3>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-gray-700">Naam</label>
+                            <input type="text" id="name" name="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:ring-primary-saffron focus:border-primary-saffron border" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:ring-primary-saffron focus:border-primary-saffron border" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                            <textarea id="message" name="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-3 focus:ring-primary-saffron focus:border-primary-saffron border" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary-saffron hover:bg-secondary-brown text-white font-semibold py-3 rounded-md transition duration-300 transform hover:scale-[1.01]">
+                            Message Bhejo
+                        </button>
+                    </form>
+                    <div id="form-message" class="mt-4 text-center text-secondary-brown font-medium hidden"></div>
+                </div>
+
+                <!-- Contact Info & Map -->
+                <div class="animate-on-scroll space-y-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-display font-semibold text-secondary-brown mb-4">Contact Details</h3>
+                        <p class="mb-2">
+                            <strong>Phone:</strong> 
+                            <span class="text-primary-saffron font-bold text-lg">[BLANK FOR NOW]</span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Email:</strong> 
+                            <span class="text-primary-saffron font-bold text-lg">[BLANK FOR NOW]</span>
+                        </p>
+                        <p class="mt-4 text-gray-700">
+                            <strong>Address:</strong> 
+                            Bhangu Sweet Shop, Jagao, Punjab - [Placeholder Pin]
+                        </p>
+                        <p class="text-gray-700">
+                            <strong>Timings:</strong>  7 am – 9 pm (Every Day)
+                        </p>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="w-full h-80 bg-gray-200 rounded-xl overflow-hidden shadow-lg">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13783.504268615047!2d75.98687729227187!3d30.79374409395111!2m3!1f0!2m2!1f0!2f0!3m3!1m2!1s0x3910901e14917a23%3A0xc3f83713023e11f7!2sKup%20Kalan%2C%20Punjab%20148019!5e0!3m2!1sen!2sin!4v1701358327931!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Location Map Placeholder"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-brown text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xl font-display mb-2">Bhangu Sweet - Swad te Shudh</p>
+            <p class="text-sm mt-4 text-gray-400">&copy; 2024 Bhangu Sweet. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- JAVASCRIPT FOR INTERACTIVITY AND AUTO-SORTING ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupNavigation();
+            setupScrollAnimations();
+            renderSections(); // Important: Call the rendering function
+        });
+
+        // 1. Image Data Array (NOW POPULATED with the 5 new files)
+        const image_data = [
+            // Shop Images - 3 for Gallery Section (The first two are also used in Home/About hardcoded)
+            { name: 'ShopFrontView', filename: 'Shop1.jpeg', description: 'Bhangu Sweet Shop Da Bahri Nazara' }, 
+            { name: 'ShopInterior', filename: 'Shop2.jpeg', description: 'Mithai Counter Da Andaruni Nazara' },
+            { name: 'ShopDisplayCounter', filename: 'Shop3.jpeg', description: 'Sweets Da Taza Display' },
+            
+            // Sweets Images - 2 for Products Section
+            { name: 'SweetsGulabJamun', filename: 'Sweets1.jpeg', description: 'Garama Garam Gulab Jamun' }, 
+            { name: 'SweetsBarfiKaju', filename: 'Sweets2.jpeg', description: 'Kaju Katli te Barfi Da Swad' },
+        ];
+        
+        // 2. Image Auto-Sorting and Rendering Logic (Uses fallbacks if image_data is empty)
+        function renderSections() {
+            const productsContainer = document.getElementById('products-container');
+            const galleryContainer = document.getElementById('gallery-container');
+            
+            let productHtml = '';
+            let galleryHtml = '';
+            let productCount = 0;
+            let galleryCount = 0;
+
+            if (image_data.length > 0) {
+                // Clear containers before rendering
+                productsContainer.innerHTML = ''; 
+                galleryContainer.innerHTML = '';
+
+                image_data.forEach((image, index) => {
+                    // Logic: Checks if the image filename contains 'Sweets' or 'Shop' (case-insensitive)
+                    const isSweets = image.filename.toLowerCase().includes('sweets');
+                    const isShop = image.filename.toLowerCase().includes('shop');
+                    
+                    const displayName = image.description || image.name.replace(/([a-z])([A-Z])/g, '$1 $2').trim();
+
+                    if (isSweets) {
+                        // Products Grid Item
+                        productHtml += `
+                            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden animate-on-scroll" style="animation-delay: ${0.1 * productCount}s;">
+                                <img src="${image.filename}" alt="${displayName}" class="w-full h-40 object-cover border-b border-accent-cream" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x300/E86B4D/FFFFFF?text=Product+Photo+Missing';">
+                                <div class="p-4">
+                                    <h4 class="text-lg font-semibold text-secondary-brown font-display">${displayName}</h4>
+                                    <p class="text-sm text-gray-500 mt-1">Best quality and fresh!</p>
+                                </div>
+                            </div>
+                        `;
+                        productCount++;
+                    } 
+                    // Add to gallery if it's a shop photo, or if it didn't fit into the product category
+                    if (isShop || (!isSweets && !isShop)) {
+                        // Gallery Grid Item
+                        galleryHtml += `
+                            <div class="gallery-item rounded-xl shadow-xl overflow-hidden animate-on-scroll cursor-pointer" 
+                                style="animation-delay: ${0.1 * galleryCount}s;"
+                                onclick="showImageModal('${image.filename}', '${displayName}')">
+                                <img src="${image.filename}" alt="${displayName}" class="w-full h-64 object-cover" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x450/4D331A/FFFFFF?text=Gallery+Photo+Missing';">
+                            </div>
+                        `;
+                        galleryCount++;
+                    }
+                });
+
+                // Inject HTML 
+                productsContainer.innerHTML = productHtml;
+                galleryContainer.innerHTML = galleryHtml;
+
+                // Handle fallback visibility
+                document.getElementById('products-fallback').classList.add('hidden');
+                document.getElementById('gallery-fallback').classList.add('hidden');
+
+            } else {
+                 // If the array is empty, show the fallback message
+                document.getElementById('products-fallback').classList.remove('hidden');
+                document.getElementById('gallery-fallback').classList.remove('hidden');
+            }
+        }
+
+        // 3. Navigation Setup (Mobile Menu and Active State)
+        function setupNavigation() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            // Toggle Mobile Menu
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Intersection Observer for Active Navigation Links
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const targetId = entry.target.id;
+                    const navLink = document.querySelector(`.nav-link[data-target="${targetId}"]`);
+                    
+                    if (entry.isIntersecting && navLink) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        navLink.classList.add('active');
+                    }
+                });
+            }, {
+                rootMargin: '-50% 0px -50% 0px', 
+                threshold: 0 
+            });
+
+            sections.forEach(section => {
+                if (['home', 'about', 'products', 'gallery', 'contact'].includes(section.id)) {
+                    observer.observe(section);
+                }
+            });
+        }
+
+        // 4. Scroll-Based Fade-in Animations (Reveal on Scroll)
+        function setupScrollAnimations() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseFloat(entry.target.style.animationDelay) || 0;
+                        
+                        // Apply animation property
+                        entry.target.style.animation = `fadeInUp 1s ease-out ${delay}s forwards`;
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1 
+            });
+
+            elements.forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // 5. Contact Form Submission (Placeholder functionality)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const formMessage = document.getElementById('form-message');
+            
+            const name = document.getElementById('name').value;
+            
+            formMessage.innerHTML = `Shukriya, ${name}! Tuhada message saanu mil gaya hai. Asi jaldi hi tuhanu contact karange.`;
+            formMessage.classList.remove('hidden');
+            formMessage.classList.add('p-3', 'bg-green-100', 'text-green-800', 'rounded-md');
+
+            event.target.reset();
+
+            setTimeout(() => {
+                formMessage.classList.add('hidden');
+                formMessage.classList.remove('p-3', 'bg-green-100', 'text-green-800', 'rounded-md');
+            }, 5000);
+        }
+
+        // 6. Gallery Image Modal Logic (If needed for large image viewing)
+        function showImageModal(src, caption) {
+            // Placeholder: Displays the image source and caption temporarily
+            console.log(`Open modal for image: ${src} with caption: ${caption}`);
+            const galleryHeading = document.querySelector('#gallery h2');
+            const originalText = galleryHeading.textContent;
+            galleryHeading.textContent = `Image Clicked: ${caption}`;
+            
+            setTimeout(() => {
+                galleryHeading.textContent = originalText;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
